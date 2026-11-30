@@ -569,16 +569,25 @@ button {
 }
 @keyframes nudge {
   50% {
-    transform: translateX(10px);
+    transform: translateX(-10px);
   }
 }
 .drag-ghost {
   position: fixed;
   z-index: 50;
   pointer-events: none;
-  transform: translate(-50%, -60%) scale(1.25);
+  transform: translate(-50%, -50%) scale(1.25);
   animation: none;
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+}
+.drag-ghost.fly-back {
+  transition: left 0.25s ease-in, top 0.25s ease-in, opacity 0.25s;
+  opacity: 0.4;
+}
+.drag-item.used {
+  opacity: 0.25;
+  animation: none;
+  filter: grayscale(1);
 }
 .marks {
   position: absolute;
@@ -601,6 +610,7 @@ button {
 }
 .plaster {
   position: absolute;
+  transform: translate(-50%, -50%);
   font-size: clamp(40px, 7cqw, 90px);
   animation: plaster-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
@@ -958,4 +968,270 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ---------- Tierarzt: lebendiges Tier ---------- */
+.vet-stage {
+  border-radius: 32px;
+  overflow: hidden;
+  /* Behandlungszimmer: Wand, Fliesen, Boden */
+  background:
+    linear-gradient(90deg, transparent 0 calc(50% - 1px), rgba(255, 255, 255, 0.55) calc(50% - 1px) calc(50% + 1px), transparent 0) 0 62% / 64px 64px repeat-x,
+    linear-gradient(#fff7ef 0 48%, #bfeef0 48% 74%, #8b7cf6 74% 100%);
+}
+.vet-stage::before {
+  /* Fenster mit Himmel */
+  content: "";
+  position: absolute;
+  left: 7%;
+  top: 8%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 8px solid #fff;
+  background: radial-gradient(circle at 70% 30%, #fff3b0 0 12%, transparent 13%), linear-gradient(#8fd3ff, #d6f1ff);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06);
+}
+.vet-stage::after {
+  /* gelbes Kissen unter dem Tier */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(62cqw, 84cqh);
+  height: 13%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #ffc94a;
+  box-shadow: inset 0 -8px 0 #f0ac2c, 0 6px 0 rgba(0, 0, 0, 0.08);
+  z-index: 0;
+}
+.surface.animal {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  z-index: 1;
+  transform-origin: 50% 92%;
+}
+.surface.animal.breathe {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.012, 0.988) translateY(0.6%);
+  }
+}
+.surface.animal.hop {
+  animation: hop 0.55s ease-out;
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-5%) scale(0.98, 1.03);
+  }
+  60% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  80% {
+    transform: translateY(-1%) scale(0.99, 1.01);
+  }
+}
+.surface.animal.wiggle {
+  animation: wiggle-body 0.6s ease-in-out;
+}
+@keyframes wiggle-body {
+  20% {
+    transform: rotate(-2deg);
+  }
+  40% {
+    transform: rotate(2deg);
+  }
+  60% {
+    transform: rotate(-1.5deg);
+  }
+  80% {
+    transform: rotate(1deg);
+  }
+}
+.surface.animal.dance {
+  animation: dance 0.8s ease-in-out 3;
+}
+@keyframes dance {
+  25% {
+    transform: translateY(-5%) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0) scale(1.03, 0.97);
+  }
+  75% {
+    transform: translateY(-5%) rotate(5deg);
+  }
+}
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.face .lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.07s;
+}
+.face.blink .lid {
+  transform: scaleY(0.08);
+}
+.face .pupil {
+  transition: transform 0.12s ease-out;
+}
+.face .chew-a {
+  animation: chew-a 0.32s steps(1) infinite;
+}
+.face .chew-b {
+  animation: chew-b 0.32s steps(1) infinite;
+}
+@keyframes chew-a {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes chew-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.face .tear {
+  animation: tear 1.6s ease-in infinite;
+}
+.face .eye:nth-of-type(2) .tear {
+  animation-delay: 0.8s;
+}
+@keyframes tear {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+.bubble {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 25%, rgba(200, 235, 255, 0.85) 40%, rgba(160, 215, 255, 0.5));
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  animation: bubble-up 1.2s ease-out forwards;
+}
+@keyframes bubble-up {
+  to {
+    transform: translateY(-80px) scale(1.3);
+    opacity: 0;
+  }
+}
+.target-ring.near {
+  border-color: #ff7a59;
+  border-style: solid;
+  background: rgba(255, 200, 120, 0.25);
+}
+.vet-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.vet-grid .card {
+  background: linear-gradient(#e9f6ff 0 72%, #fff0de 72%);
+}
+.card.needs-help img {
+  animation: bob 2.6s ease-in-out infinite;
+}
+.locked-animal {
+  filter: grayscale(1) brightness(0.35) opacity(0.35);
+}
+.locked-card {
+  background: #efe9e4 !important;
+}
+.lock-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 54px;
+}
+.unlock-animal {
+  width: min(260px, 50vw);
+  border-radius: 24px;
+  background: linear-gradient(#e9f6ff 0 72%, #fff0de 72%);
+  animation: pop 0.6s 1.3s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+
+/* ---------- Strichbreite ---------- */
+.size-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.size {
+  aspect-ratio: 1;
+  min-height: 48px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: grid;
+  place-items: center;
+}
+.size.active {
+  outline: 5px solid var(--ink);
+  outline-offset: 2px;
+}
+.size-dot {
+  display: block;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Herzen und Schritte ---------- */
+.hearts {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow);
+  font-size: 26px;
+}
+.heart.pop-in {
+  animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.phase {
+  position: relative;
+}
+.phase .check {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2ecc71;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+}
+.tray {
+  align-items: center;
+  justify-content: center;
 }

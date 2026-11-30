@@ -49,6 +49,8 @@ export interface SurfaceOptions {
   lineArt?: string;
   /** Wird nach jeder abgeschlossenen Aktion aufgerufen. */
   onAction?: () => void;
+  /** Hintergrund (Fläche, die den Rand berührt) nicht füllen, z. B. beim Tier im Tierarzt-Spiel. */
+  keepBackground?: boolean;
 }
 
 export class PaintSurface {
@@ -62,6 +64,8 @@ export class PaintSurface {
   color = "#e53935";
   pattern: PatternId = "voll";
   sticker = "⭐";
+  /** Strichbreite: 0.45 dünn, 1 mittel, 2 dick */
+  size = 1;
   actions = 0;
   /** Darf gemalt werden? (z. B. im Tierarzt-Spiel phasenweise aus) */
   enabled = true;
@@ -112,6 +116,28 @@ export class PaintSurface {
     const lg = this.lines.getContext("2d", { willReadFrequently: true })!;
     lg.drawImage(img, 0, 0, W, H);
     this.barrier = barrierFromAlpha(lg.getImageData(0, 0, W, H).data);
+  }
+
+  /** Weiße Grundfläche für alles innerhalb der Vorlage (Hintergrund bleibt frei), als eigene Ebene. */
+  makeBase(color = "#ffffff"): HTMLCanvasElement | null {
+    if (!this.barrier) return null;
+    const bg = floodRegion(this.barrier, W, H, 1, 1, 0);
+    const c = makeCanvas();
+    c.className = "layer";
+    const g = c.getContext("2d")!;
+    const img = g.createImageData(W, H);
+    const n = parseInt(color.slice(1), 16);
+    for (let i = 0; i < W * H; i++) {
+      if (bg?.mask[i]) continue;
+      const j = i * 4;
+      img.data[j] = n >> 16;
+      img.data[j + 1] = (n >> 8) & 255;
+      img.data[j + 2] = n & 255;
+      img.data[j + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    this.el.prepend(c);
+    return c;
   }
 
   toCanvas(clientX: number, clientY: number): { x: number; y: number } {
@@ -203,19 +229,10 @@ export class PaintSurface {
   }
 
   private width(p: InputPoint): number {
-    const pr = p.pressure;
-    switch (this.tool) {
-      case "filzstift":
-        return p.pen ? 10 + pr * 18 : 18;
-      case "pinsel":
-        return p.pen ? 8 + pr * 70 : 40;
-      case "wachs":
-        return p.pen ? 16 + pr * 26 : 28;
-      case "radierer":
-        return p.pen ? 30 + pr * 50 : 60;
-      default:
-        return 16;
-    }
+    const base = { filzstift: 18, pinsel: 40, wachs: 28, radierer: 60 }[this.tool as "filzstift"] ?? 16;
+    // Stift: Druck macht den Strich deutlich schmaler oder breiter (leicht ≈ ein Drittel, fest ≈ doppelt)
+    const pressure = p.pen ? 0.3 + p.pressure * 1.5 : 1;
+    return base * this.size * pressure;
   }
 
   private strokeStyle(): string | CanvasPattern {
@@ -324,6 +341,7 @@ export class PaintSurface {
     const region = floodRegion(barrier, W, H, x, y);
     if (!region || region.count < 30) return false;
     const { mask, x0, y0, x1, y1 } = region;
+    if (this.opts.keepBackground && (x0 <= 0 || y0 <= 0 || x1 >= W - 1 || y1 >= H - 1)) return false;
     const bw = x1 - x0 + 1;
     const bh = y1 - y0 + 1;
 
