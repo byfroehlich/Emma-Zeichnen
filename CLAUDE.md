@@ -15,4 +15,4 @@ Ausmalen = antippen füllt, Stift malt zusätzlich; Reihenfolge und Tiere wie im
 Album als Knopf im Tierarzt; Stimme sucht Claude aus; Bau in Paketen 1 → 2 → 3 mit Vorschau nach jedem.
 Stand: Paket 1 gebaut (Leiste+Karte, Schmutz/Wunde/Verband/Beule, Essen, Ausmalen+Haken, Abzeichen+Album).
 Paket 2 (Krankenwagen, Wartezimmer, Tür, Pinzette/Thermometer/Taschentuch, übrige Tiere) wartet auf Mathias' Vorschau-OK.
-Tierzeichnungen werden aus einem Generator erzeugt (nicht im Repo); Anker siehe `src/art/types.ts`.
+Tierzeichnungen kommen aus dem Generator in `tools/tiere/` (siehe README dort); Anker siehe `src/art/types.ts`.
