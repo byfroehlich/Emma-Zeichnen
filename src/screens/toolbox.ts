@@ -15,6 +15,7 @@ const TOOL_INFO: Record<Tool, { icon: string; name: string }> = {
   fuellen: { icon: "🪣", name: "Farbeimer" },
   radierer: { icon: "🧽", name: "Radiergummi" },
   sticker: { icon: "⭐", name: "Sticker" },
+  auto: { icon: "👆", name: "Antippen" },
 };
 
 const SIZES = [

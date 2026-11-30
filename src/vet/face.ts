@@ -2,7 +2,11 @@
 // bzw. dem gezogenen Gegenstand nach, der Mund zeigt die Stimmung, beim Füttern geht er auf und kaut.
 import type { Animal } from "../art/types";
 
-export type Mood = "sad" | "ok" | "happy" | "joy" | "ouch" | "eat" | "sleepy";
+/**
+ * sad: Tränen · ok: lächeln · happy: lachen · joy: Augen ^ ^ · ouch: "Au" · eat: genießerisch kauen
+ * sleepy · squint: Augen zukneifen (Behandlung) · wink: zwinkern · beam: strahlen · skeptic: hungrig/skeptisch
+ */
+export type Mood = "sad" | "ok" | "happy" | "joy" | "ouch" | "eat" | "sleepy" | "squint" | "wink" | "beam" | "skeptic";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -54,13 +58,28 @@ export class Face {
         el("circle", { cx: -e.r * 0.24, cy: -e.r * 0.22, r: e.r * 0.24, fill: "#fff" }),
         el("circle", { cx: e.r * 0.24, cy: e.r * 0.26, r: e.r * 0.1, fill: "#fff" }),
       );
+      const side = i === 0 ? -1 : 1; // Außenseite des Auges
+      const lash = (deg: number, len: number) => {
+        const a = (deg * Math.PI) / 180;
+        const x1 = Math.cos(a) * e.r * side, y1 = -Math.sin(a) * e.r;
+        return el("line", { x1, y1, x2: x1 + Math.cos(a) * len * side, y2: y1 - Math.sin(a) * len, stroke: "#222", "stroke-width": 5, "stroke-linecap": "round" });
+      };
       const lid = el(
         "g",
         { class: "lid" },
-        el("circle", { cx: 0, cy: 0, r: e.r, fill: "#fff" }),
-        el("g", { "clip-path": `url(#${clipId})` }, pupil),
-        el("circle", { cx: 0, cy: 0, r: e.r, fill: "none", stroke: "#222", "stroke-width": 6 }),
+        el("g", { class: "lid-in" },
+          el("circle", { cx: 0, cy: 0, r: e.r, fill: "#fff" }),
+          el("g", { "clip-path": `url(#${clipId})` }, pupil),
+          el("circle", { cx: 0, cy: 0, r: e.r, fill: "none", stroke: "#222", "stroke-width": 6 }),
+          lash(35, 12),
+          lash(60, 10),
+          // Extra-Glanz beim Strahlen
+          el("path", { class: "beam-spark", d: `M${e.r * 0.42} ${-e.r * 0.52} l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z`, fill: "#fff" }),
+        ),
       );
+      // zugekniffen > <
+      const k = e.r * 0.6;
+      const squint = el("path", { class: "squint-eye", d: i === 0 ? `M${-k} ${-k * 0.7} L${k} 0 L${-k} ${k * 0.7}` : `M${k} ${-k * 0.7} L${-k} 0 L${k} ${k * 0.7}`, fill: "none", stroke: "#222", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round" });
       // fröhlich zugekniffene Augen ^ ^
       const happyEye = el("path", { d: `M${-e.r * 0.8} ${e.r * 0.25} Q0 ${-e.r * 0.9} ${e.r * 0.8} ${e.r * 0.25}`, fill: "none", stroke: "#222", "stroke-width": 8, "stroke-linecap": "round", class: "joy-eye" });
       // Augenbraue nur bei Kummer: innen hoch
@@ -68,7 +87,7 @@ export class Face {
       const brow = { fill: "none", stroke: "#222", "stroke-width": 10, "stroke-linecap": "round" };
       const browSad = el("path", { d: `M${-e.r * 0.7 * dir} ${-e.r - 8} Q0 ${-e.r - 18} ${e.r * 0.75 * dir} ${-e.r - 30}`, class: "brow-sad", ...brow });
       const tear = el("path", { d: `M${e.r * 0.5 * -dir} ${e.r * 0.9} q-7 12 0 18 q7 -6 0 -18z`, fill: "#6ec6ff", stroke: "#3a8fd0", "stroke-width": 2, class: "tear" });
-      const g = el("g", { transform: `translate(${e.x} ${e.y})`, class: "eye" }, browSad, lid, happyEye, tear);
+      const g = el("g", { transform: `translate(${e.x} ${e.y})`, class: "eye" }, browSad, lid, happyEye, squint, tear);
       this.el.append(g);
       this.pupils.push(pupil);
       this.lids.push(lid);
@@ -98,6 +117,7 @@ export class Face {
       el("g", { class: "chew-b" }, el("ellipse", { cx: 0, cy: 8, rx: w * 0.45, ry: w * 0.28, fill: "#8a2f45", stroke: "#222", "stroke-width": 6 })),
     );
     this.moodGroups.sleepy = el("g", {}, M(`M${-w * 0.4} 6 Q0 ${w * 0.3} ${w * 0.4} 6`));
+    this.moodGroups.flat = el("g", {}, M(`M${-w * 0.45} 8 Q0 ${w * 0.12} ${w * 0.45} 4`));
     // Offener Mund, wenn Futter näher kommt
     this.openEl = el("ellipse", { cx: 0, cy: 10, rx: w * 0.7, ry: 4, fill: "#8a2f45", stroke: "#222", "stroke-width": 6 });
     this.tongueEl = el("ellipse", { cx: 0, cy: 14, rx: w * 0.4, ry: 2, fill: "#ff8fa3" });
@@ -125,11 +145,24 @@ export class Face {
     // Sichtbarkeit inline setzen, damit das Gesicht auch als statisches Bild stimmt
     const m = this.mood;
     const show = (sel: string, on: boolean) => this.el.querySelectorAll<SVGElement>(sel).forEach((e) => (e.style.display = on ? "" : "none"));
+    const eyes = this.el.querySelectorAll<SVGGElement>(".eye");
     show(".brow-sad", m === "sad" || m === "ouch");
     show(".tear", m === "sad");
-    show(".joy-eye", m === "joy");
-    show(".lid", m !== "joy");
-    const mouthKey = this.open > 0.05 ? "open" : this.mood === "joy" ? "happy" : this.mood === "sleepy" ? "sleepy" : this.mood;
+    show(".beam-spark", m === "beam");
+    eyes.forEach((eye, i) => {
+      const closed = m === "joy" || m === "eat" || (m === "wink" && i === 1);
+      const kneif = m === "squint";
+      (eye.querySelector(".joy-eye") as SVGElement).style.display = closed ? "" : "none";
+      (eye.querySelector(".squint-eye") as SVGElement).style.display = kneif ? "" : "none";
+      (eye.querySelector(".lid") as SVGElement).style.display = closed || kneif ? "none" : "";
+      // halb geschlossen bei skeptisch, etwas größer beim Strahlen
+      eye.querySelector(".lid-in")!.setAttribute("transform", m === "skeptic" ? "translate(0 6) scale(1 0.55)" : m === "beam" ? "scale(1.08)" : "");
+    });
+    const mouthKey =
+      this.open > 0.05 ? "open"
+      : m === "joy" || m === "squint" || m === "wink" || m === "beam" ? "happy"
+      : m === "skeptic" ? "flat"
+      : m;
     for (const [k, g] of Object.entries(this.moodGroups)) g.style.display = k === mouthKey ? "" : "none";
   }
 
@@ -167,7 +200,7 @@ export class Face {
 
   private scheduleBlink(): void {
     this.blinkTimer = window.setTimeout(() => {
-      if (this.mood !== "joy") this.blink();
+      if (!["joy", "eat", "squint", "wink"].includes(this.mood)) this.blink();
       // manchmal doppelt blinzeln
       if (Math.random() < 0.2) setTimeout(() => this.blink(), 260);
       this.scheduleBlink();

@@ -6,7 +6,8 @@ import { attachStrokeInput, type InputPoint } from "./input";
 import { barrierFromAlpha, barrierFromColor, floodRegion } from "./fill";
 import { paintStyle, rainbowGradient, RAINBOW } from "./patterns";
 
-export type Tool = "filzstift" | "pinsel" | "wachs" | "fuellen" | "radierer" | "sticker";
+/** auto: Antippen füllt eine Fläche, mit dem Stift ziehen malt (Filzstift). */
+export type Tool = "filzstift" | "pinsel" | "wachs" | "fuellen" | "radierer" | "sticker" | "auto";
 
 export const W = 1600;
 export const H = 1200;
@@ -189,8 +190,22 @@ export class PaintSurface {
 
   // ---------- Striche ----------
 
+  private autoStart: InputPoint | null = null;
+  private autoMoved = 0;
+
+  /** Werkzeug, mit dem gerade gezeichnet wird (bei "auto" der Filzstift). */
+  private get drawTool(): Tool {
+    return this.tool === "auto" ? "filzstift" : this.tool;
+  }
+
   private start(p: InputPoint): void {
     if (!this.enabled) return;
+    if (this.tool === "auto") {
+      this.autoStart = p;
+      this.autoMoved = 0;
+      // Finger: nur antippen (füllen); Stift: malt, ein kurzer Tipp füllt
+      if (!p.pen) return;
+    }
     if (this.tool === "fuellen") {
       // Füllungen nacheinander abarbeiten, damit Schnappschüsse sauber bleiben
       this.fillQueue = this.fillQueue.then(() => this.fill(p.x, p.y));
@@ -209,6 +224,9 @@ export class PaintSurface {
   }
 
   private move(points: InputPoint[]): void {
+    if (this.autoStart) {
+      for (const p of points) this.autoMoved = Math.max(this.autoMoved, Math.hypot(p.x - this.autoStart.x, p.y - this.autoStart.y));
+    }
     if (!this.last || !this.enabled) return;
     for (const p of points) {
       const prev = this.last;
@@ -222,6 +240,19 @@ export class PaintSurface {
   }
 
   private end(): void {
+    if (this.autoStart) {
+      const p = this.autoStart;
+      this.autoStart = null;
+      if (this.autoMoved < 14) {
+        // Tipp: einen evtl. gemalten Punkt zurücknehmen und die Fläche füllen
+        if (this.last) {
+          this.last = null;
+          this.undo(true);
+        }
+        this.fillQueue = this.fillQueue.then(() => this.fill(p.x, p.y));
+        return;
+      }
+    }
     if (!this.last) return;
     this.last = null;
     this.actions++;
@@ -229,7 +260,7 @@ export class PaintSurface {
   }
 
   private width(p: InputPoint): number {
-    const base = { filzstift: 18, pinsel: 40, wachs: 28, radierer: 60 }[this.tool as "filzstift"] ?? 16;
+    const base = { filzstift: 18, pinsel: 40, wachs: 28, radierer: 60 }[this.drawTool as "filzstift"] ?? 16;
     // Stift: Druck macht den Strich deutlich schmaler oder breiter (leicht ≈ ein Drittel, fest ≈ doppelt)
     const pressure = p.pen ? 0.3 + p.pressure * 1.5 : 1;
     return base * this.size * pressure;
@@ -248,13 +279,13 @@ export class PaintSurface {
     const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     const w = (this.width(a) + this.width(b)) / 2;
 
-    if (this.tool === "wachs") {
+    if (this.drawTool === "wachs") {
       this.crayon(fromMid, a, a === b ? b : mid, b, w);
       return;
     }
     g.save();
-    if (this.tool === "radierer") g.globalCompositeOperation = "destination-out";
-    g.strokeStyle = this.tool === "radierer" ? "#000" : this.strokeStyle();
+    if (this.drawTool === "radierer") g.globalCompositeOperation = "destination-out";
+    g.strokeStyle = this.drawTool === "radierer" ? "#000" : this.strokeStyle();
     g.lineWidth = w;
     g.lineCap = "round";
     g.lineJoin = "round";
@@ -413,6 +444,22 @@ export class PaintSurface {
         b ? resolve(b) : reject(new Error("toBlob"));
       }, "image/png"),
     );
+  }
+
+  private interiorSample: number[] | null = null;
+
+  /** Anteil der bemalten Innenfläche der Vorlage (ohne Hintergrund und Linien), Stichprobe. */
+  interiorCoverage(): number {
+    if (!this.barrier) return this.coverage();
+    if (!this.interiorSample) {
+      const bg = floodRegion(this.barrier, W, H, 1, 1, 0);
+      this.interiorSample = [];
+      for (let i = 0; i < W * H; i += 53) if (!this.barrier[i] && !bg?.mask[i]) this.interiorSample.push(i);
+    }
+    const d = this.pg.getImageData(0, 0, W, H).data;
+    let hit = 0;
+    for (const i of this.interiorSample) if (d[i * 4 + 3] > 0) hit++;
+    return this.interiorSample.length ? hit / this.interiorSample.length : 0;
   }
 
   /** Anteil bemalter Fläche (grobe Stichprobe), um "Fertig" ohne Malen zu vermeiden. */
