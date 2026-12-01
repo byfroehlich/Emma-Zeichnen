@@ -11,7 +11,7 @@ import { button, confetti, h, overlay, show, starBadge, topBar } from "../ui";
 import { CASES, TOOLS, type Injury } from "../vet/cases";
 import { Face, faceSvg, type Mood } from "../vet/face";
 import { createInjury, type InjuryRun } from "../vet/injuries";
-import { healed, roster, thumbImg, unlockedCount } from "../vet/roster";
+import { healed, injuriesOf, roster, thumbImg, unlockedCount } from "../vet/roster";
 import { low, say, smallPraise } from "../voice";
 import { albumScreen } from "./vetAlbum";
 import { goHome } from "./home";
@@ -127,7 +127,10 @@ type Step = Injury | "essen" | "malen";
 
 export function vetScreen(animal: Animal): void {
   const kase = CASES[animal.id];
-  const steps: Step[] = [...kase.injuries, "essen", "malen"];
+  const injuries = injuriesOf(animal);
+  // Solange ein Werkzeug aus Paket 2 fehlt, passt der Text des Falls nicht – dann allgemein
+  const problem = injuries.join() === kase.injuries.join() ? kase.problem : "hat sich wehgetan";
+  const steps: Step[] = [...injuries, "essen", "malen"];
   const doneSteps = new Set<Step>();
   let face: Face;
   let coloring = false;
@@ -137,7 +140,7 @@ export function vetScreen(animal: Animal): void {
   let checkReady = false;
 
   const surface = new PaintSurface({
-    lineArt: animal.svg,
+    lineArt: animal.art,
     keepBackground: true,
     onAction: () => {
       if (!coloring) return;
@@ -186,7 +189,7 @@ export function vetScreen(animal: Animal): void {
   function restMood(): Mood {
     if (finished) return "joy";
     if (coloring) return "ok";
-    if (kase.injuries.some((i) => !doneSteps.has(i))) return "sad";
+    if (injuries.some((i) => !doneSteps.has(i))) return "sad";
     return "skeptic"; // hungrig
   }
 
@@ -223,7 +226,7 @@ export function vetScreen(animal: Animal): void {
   // Verletzungen anlegen
   const used = new Set<number>();
   const runs = new Map<Injury, InjuryRun>();
-  for (const kind of kase.injuries) runs.set(kind, createInjury(kind, { animal, layer: injLayer, ouch, sparkle: (p, n) => sparkle(p, n), puff }, used));
+  for (const kind of injuries) runs.set(kind, createInjury(kind, { animal, layer: injLayer, ouch, sparkle: (p, n) => sparkle(p, n), puff }, used));
 
   // ---------- Herzen ----------
   const hearts = h("div", { class: "hearts", "aria-label": "Gesundheit" });
@@ -518,8 +521,8 @@ export function vetScreen(animal: Animal): void {
   face.setMood("sad");
   void surface.ready().then(() => {
     base = surface.makeBase();
-    const first = kase.injuries[0];
-    say(`Oh je, ${low(animal.name)} ${kase.problem}. ${first ? `Tipp rechts auf ${toolArticle(first)}.` : ""}`);
+    const first = injuries[0];
+    say(`Oh je, ${low(animal.name)} ${problem}. ${first ? `Tipp rechts auf ${toolArticle(first)}.` : ""}`);
   });
 }
 

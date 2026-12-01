@@ -33,6 +33,15 @@ export function loadSvgImage(inner: string, w = W, h = H): Promise<HTMLImageElem
   });
 }
 
+export function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 function makeCanvas(w = W, h = H): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = w;
@@ -113,7 +122,8 @@ export class PaintSurface {
 
   async ready(): Promise<void> {
     if (!this.opts.lineArt) return;
-    const img = await loadSvgImage(this.opts.lineArt);
+    // Vorlage ist entweder SVG-Inhalt oder der Pfad zu einem Strichbild (PNG)
+    const img = /\.(png|webp)$/.test(this.opts.lineArt) ? await loadImage(this.opts.lineArt) : await loadSvgImage(this.opts.lineArt);
     const lg = this.lines.getContext("2d", { willReadFrequently: true })!;
     lg.drawImage(img, 0, 0, W, H);
     this.barrier = barrierFromAlpha(lg.getImageData(0, 0, W, H).data);

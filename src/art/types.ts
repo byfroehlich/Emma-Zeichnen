@@ -25,8 +25,10 @@ export interface FillPoint extends Point {
  * an den Ankerpunkten unten.
  */
 export interface Animal extends Motif {
-  /** Mittelpunkt und Radius des Augapfels (weiß, Rand 6 px); Pupille und Glanzpunkte kommen dazu. */
-  eyes: [Spot, Spot];
+  /** Strichbild als PNG (1600×1200, transparent), relativ zur App, z. B. "tiere/hund.png" */
+  art: string;
+  /** Augen: Mitte und Halbachsen des schwarzen, glänzenden Auges */
+  eyes: Array<Point & { rx: number; ry: number }>;
   /** Mitte des Mauls; w = halbe Breite. Dort ist Platz frei für den animierten Mund. */
   mouth: Point & { w: number };
   /** Rote Bäckchen */
@@ -40,7 +42,7 @@ export interface Animal extends Motif {
   /** Verband/Seil: 2–4 Strecken quer über Körper/Glieder, jeweils ganz innerhalb der Figur. */
   wraps: Array<{ a: Point; b: Point }>;
   /** Splitter: Punkt auf einer Pfote und Richtung (Grad), in die er herausschaut. */
-  splinter: Point & { angle: number };
+  splinter: (Point & { angle: number }) | null;
   /** Natürliche Farben für das Vorschaubild */
   colors: FillPoint[];
 }

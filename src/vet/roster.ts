@@ -2,17 +2,24 @@
 import { ANIMALS } from "../art/animals";
 import type { Animal } from "../art/types";
 import { barrierFromAlpha, floodRegion } from "../paint/fill";
-import { loadSvgImage, releaseCanvas } from "../paint/engine";
+import { loadImage, loadSvgImage, releaseCanvas } from "../paint/engine";
 import { progress } from "../store";
 import { h } from "../ui";
-import { CASES, READY } from "./cases";
+import { CASES, READY, type Injury } from "./cases";
 import { faceSvg } from "./face";
 
 const START_UNLOCKED = 3;
 
-/** Tiere, deren Fall schon gebaut ist (Paket 1: nur mit fertigen Verletzungen), in Freischalt-Reihenfolge. */
+/** Alle gezeichneten Tiere in Freischalt-Reihenfolge. */
 export function roster(): Animal[] {
-  return ANIMALS.filter((a) => CASES[a.id]?.injuries.every((i) => READY.includes(i)));
+  return ANIMALS.filter((a) => CASES[a.id]);
+}
+
+/** Verletzungen eines Tieres; solange ein Werkzeug noch fehlt (Paket 2), springt ein fertiges ein. */
+export function injuriesOf(a: Animal): Injury[] {
+  const stand: Record<string, Injury> = { splitter: "wunde", schnupfen: "schmutz", fieber: "beule" };
+  const list = CASES[a.id].injuries.map((i) => (READY.includes(i) ? i : stand[i] ?? "schmutz"));
+  return [...new Set(list)];
 }
 
 export function healed(a: Animal): boolean {
@@ -42,7 +49,7 @@ export function animalThumb(a: Animal): Promise<string> {
 
 async function renderThumb(a: Animal): Promise<string> {
   const w = 800, hh = 600;
-  const [lines, face] = await Promise.all([loadSvgImage(a.svg, w, hh), loadSvgImage(faceSvg(a, "happy"), w, hh)]);
+  const [lines, face] = await Promise.all([loadImage(a.art), loadSvgImage(faceSvg(a, "happy"), w, hh)]);
   const c = document.createElement("canvas");
   c.width = w;
   c.height = hh;
