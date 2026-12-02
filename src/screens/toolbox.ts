@@ -15,7 +15,14 @@ const TOOL_INFO: Record<Tool, { icon: string; name: string }> = {
   fuellen: { icon: "🪣", name: "Farbeimer" },
   radierer: { icon: "🧽", name: "Radiergummi" },
   sticker: { icon: "⭐", name: "Sticker" },
+  auto: { icon: "👆", name: "Antippen" },
 };
+
+const SIZES = [
+  { value: 0.45, px: 10, name: "Dünn" },
+  { value: 1, px: 20, name: "Mittel" },
+  { value: 2, px: 34, name: "Dick" },
+];
 
 export const ALL_TOOLS: Tool[] = ["fuellen", "filzstift", "pinsel", "wachs", "sticker", "radierer"];
 
@@ -97,7 +104,24 @@ export function createToolbox(surface: PaintSurface, tools: Tool[] = ALL_TOOLS):
         return b;
       }),
     );
-    right.replaceChildren(colors, patterns);
+    const drawing = surface.tool !== "fuellen";
+    const sizes = drawing
+      ? h(
+          "div",
+          { class: "size-row" },
+          ...SIZES.map((sz) => {
+            const dot = h("span", { class: "size-dot" });
+            dot.style.width = dot.style.height = `${sz.px}px`;
+            dot.style.background = surface.tool === "radierer" ? "#bbb" : surface.color;
+            return button(dot, () => {
+              surface.size = sz.value;
+              say(sz.name);
+              renderPalette();
+            }, `size${surface.size === sz.value ? " active" : ""}`, sz.name);
+          }),
+        )
+      : null;
+    right.replaceChildren(...(sizes ? [sizes] : []), colors, patterns);
   };
 
   renderTools();

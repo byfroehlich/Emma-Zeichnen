@@ -10,3 +10,11 @@ Private PWA für ein Vorschulkind auf dem iPad mit Stift (Querformat). Vite + Ty
 
 ## Offener Auftrag (30.11.2026)
 Tierarzt nach Vorbild-Video umbauen: zuerst `docs/VORBILD_TIERARZT.md` lesen (Auswertung, Ablauf, Animationen, Töne, Fundort der Videos). **Noch nicht bauen** – erst Entwurf als PDF an Mathias, bauen nach Freigabe.
+Entwurf liegt in `docs/Entwurf_Tierarzt.pdf` (Quelle `docs/ENTWURF_TIERARZT.html`), am 30.11.2026 freigegeben:
+Ausmalen = antippen füllt, Stift malt zusätzlich; Reihenfolge und Tiere wie im Entwurf, 3 Tiere frei;
+Album als Knopf im Tierarzt; Stimme sucht Claude aus; Bau in Paketen 1 → 2 → 3 mit Vorschau nach jedem.
+Stand: Paket 1 gebaut (Leiste+Karte, Schmutz/Wunde/Verband/Beule, Essen, Ausmalen+Haken, Abzeichen+Album).
+Paket 2 (Krankenwagen, Wartezimmer, Tür, Pinzette/Thermometer/Taschentuch, übrige Tiere) wartet auf Mathias' Vorschau-OK.
+Tiere (01.12.2026): eigene KI-Strichbilder statt Code-Zeichnungen, Aufbereitung in `tools/tiere-ki/` (README dort), Bilder in `public/tiere/`.
+Fertig: alle 11 Tiere (Tiger mit Hand-Korrektur für Nase/Mund in prep.py, MANUAL).
+Bis Paket 2 da ist, ersetzt `injuriesOf()` fehlende Werkzeuge (Splitter→Wunde, Schnupfen→Schmutz, Fieber→Beule).

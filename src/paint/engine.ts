@@ -6,7 +6,8 @@ import { attachStrokeInput, type InputPoint } from "./input";
 import { barrierFromAlpha, barrierFromColor, floodRegion } from "./fill";
 import { paintStyle, rainbowGradient, RAINBOW } from "./patterns";
 
-export type Tool = "filzstift" | "pinsel" | "wachs" | "fuellen" | "radierer" | "sticker";
+/** auto: Antippen füllt eine Fläche, mit dem Stift ziehen malt (Filzstift). */
+export type Tool = "filzstift" | "pinsel" | "wachs" | "fuellen" | "radierer" | "sticker" | "auto";
 
 export const W = 1600;
 export const H = 1200;
@@ -32,6 +33,15 @@ export function loadSvgImage(inner: string, w = W, h = H): Promise<HTMLImageElem
   });
 }
 
+export function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 function makeCanvas(w = W, h = H): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = w;
@@ -49,6 +59,8 @@ export interface SurfaceOptions {
   lineArt?: string;
   /** Wird nach jeder abgeschlossenen Aktion aufgerufen. */
   onAction?: () => void;
+  /** Hintergrund (Fläche, die den Rand berührt) nicht füllen, z. B. beim Tier im Tierarzt-Spiel. */
+  keepBackground?: boolean;
 }
 
 export class PaintSurface {
@@ -62,6 +74,8 @@ export class PaintSurface {
   color = "#e53935";
   pattern: PatternId = "voll";
   sticker = "⭐";
+  /** Strichbreite: 0.45 dünn, 1 mittel, 2 dick */
+  size = 1;
   actions = 0;
   /** Darf gemalt werden? (z. B. im Tierarzt-Spiel phasenweise aus) */
   enabled = true;
@@ -108,10 +122,33 @@ export class PaintSurface {
 
   async ready(): Promise<void> {
     if (!this.opts.lineArt) return;
-    const img = await loadSvgImage(this.opts.lineArt);
+    // Vorlage ist entweder SVG-Inhalt oder der Pfad zu einem Strichbild (PNG)
+    const img = /\.(png|webp)$/.test(this.opts.lineArt) ? await loadImage(this.opts.lineArt) : await loadSvgImage(this.opts.lineArt);
     const lg = this.lines.getContext("2d", { willReadFrequently: true })!;
     lg.drawImage(img, 0, 0, W, H);
     this.barrier = barrierFromAlpha(lg.getImageData(0, 0, W, H).data);
+  }
+
+  /** Weiße Grundfläche für alles innerhalb der Vorlage (Hintergrund bleibt frei), als eigene Ebene. */
+  makeBase(color = "#ffffff"): HTMLCanvasElement | null {
+    if (!this.barrier) return null;
+    const bg = floodRegion(this.barrier, W, H, 1, 1, 0);
+    const c = makeCanvas();
+    c.className = "layer";
+    const g = c.getContext("2d")!;
+    const img = g.createImageData(W, H);
+    const n = parseInt(color.slice(1), 16);
+    for (let i = 0; i < W * H; i++) {
+      if (bg?.mask[i]) continue;
+      const j = i * 4;
+      img.data[j] = n >> 16;
+      img.data[j + 1] = (n >> 8) & 255;
+      img.data[j + 2] = n & 255;
+      img.data[j + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    this.el.prepend(c);
+    return c;
   }
 
   toCanvas(clientX: number, clientY: number): { x: number; y: number } {
@@ -163,8 +200,22 @@ export class PaintSurface {
 
   // ---------- Striche ----------
 
+  private autoStart: InputPoint | null = null;
+  private autoMoved = 0;
+
+  /** Werkzeug, mit dem gerade gezeichnet wird (bei "auto" der Filzstift). */
+  private get drawTool(): Tool {
+    return this.tool === "auto" ? "filzstift" : this.tool;
+  }
+
   private start(p: InputPoint): void {
     if (!this.enabled) return;
+    if (this.tool === "auto") {
+      this.autoStart = p;
+      this.autoMoved = 0;
+      // Finger: nur antippen (füllen); Stift: malt, ein kurzer Tipp füllt
+      if (!p.pen) return;
+    }
     if (this.tool === "fuellen") {
       // Füllungen nacheinander abarbeiten, damit Schnappschüsse sauber bleiben
       this.fillQueue = this.fillQueue.then(() => this.fill(p.x, p.y));
@@ -183,6 +234,9 @@ export class PaintSurface {
   }
 
   private move(points: InputPoint[]): void {
+    if (this.autoStart) {
+      for (const p of points) this.autoMoved = Math.max(this.autoMoved, Math.hypot(p.x - this.autoStart.x, p.y - this.autoStart.y));
+    }
     if (!this.last || !this.enabled) return;
     for (const p of points) {
       const prev = this.last;
@@ -196,6 +250,19 @@ export class PaintSurface {
   }
 
   private end(): void {
+    if (this.autoStart) {
+      const p = this.autoStart;
+      this.autoStart = null;
+      if (this.autoMoved < 14) {
+        // Tipp: einen evtl. gemalten Punkt zurücknehmen und die Fläche füllen
+        if (this.last) {
+          this.last = null;
+          this.undo(true);
+        }
+        this.fillQueue = this.fillQueue.then(() => this.fill(p.x, p.y));
+        return;
+      }
+    }
     if (!this.last) return;
     this.last = null;
     this.actions++;
@@ -203,19 +270,10 @@ export class PaintSurface {
   }
 
   private width(p: InputPoint): number {
-    const pr = p.pressure;
-    switch (this.tool) {
-      case "filzstift":
-        return p.pen ? 10 + pr * 18 : 18;
-      case "pinsel":
-        return p.pen ? 8 + pr * 70 : 40;
-      case "wachs":
-        return p.pen ? 16 + pr * 26 : 28;
-      case "radierer":
-        return p.pen ? 30 + pr * 50 : 60;
-      default:
-        return 16;
-    }
+    const base = { filzstift: 18, pinsel: 40, wachs: 28, radierer: 60 }[this.drawTool as "filzstift"] ?? 16;
+    // Stift: Druck macht den Strich deutlich schmaler oder breiter (leicht ≈ ein Drittel, fest ≈ doppelt)
+    const pressure = p.pen ? 0.3 + p.pressure * 1.5 : 1;
+    return base * this.size * pressure;
   }
 
   private strokeStyle(): string | CanvasPattern {
@@ -231,13 +289,13 @@ export class PaintSurface {
     const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     const w = (this.width(a) + this.width(b)) / 2;
 
-    if (this.tool === "wachs") {
+    if (this.drawTool === "wachs") {
       this.crayon(fromMid, a, a === b ? b : mid, b, w);
       return;
     }
     g.save();
-    if (this.tool === "radierer") g.globalCompositeOperation = "destination-out";
-    g.strokeStyle = this.tool === "radierer" ? "#000" : this.strokeStyle();
+    if (this.drawTool === "radierer") g.globalCompositeOperation = "destination-out";
+    g.strokeStyle = this.drawTool === "radierer" ? "#000" : this.strokeStyle();
     g.lineWidth = w;
     g.lineCap = "round";
     g.lineJoin = "round";
@@ -324,6 +382,7 @@ export class PaintSurface {
     const region = floodRegion(barrier, W, H, x, y);
     if (!region || region.count < 30) return false;
     const { mask, x0, y0, x1, y1 } = region;
+    if (this.opts.keepBackground && (x0 <= 0 || y0 <= 0 || x1 >= W - 1 || y1 >= H - 1)) return false;
     const bw = x1 - x0 + 1;
     const bh = y1 - y0 + 1;
 
@@ -395,6 +454,22 @@ export class PaintSurface {
         b ? resolve(b) : reject(new Error("toBlob"));
       }, "image/png"),
     );
+  }
+
+  private interiorSample: number[] | null = null;
+
+  /** Anteil der bemalten Innenfläche der Vorlage (ohne Hintergrund und Linien), Stichprobe. */
+  interiorCoverage(): number {
+    if (!this.barrier) return this.coverage();
+    if (!this.interiorSample) {
+      const bg = floodRegion(this.barrier, W, H, 1, 1, 0);
+      this.interiorSample = [];
+      for (let i = 0; i < W * H; i += 53) if (!this.barrier[i] && !bg?.mask[i]) this.interiorSample.push(i);
+    }
+    const d = this.pg.getImageData(0, 0, W, H).data;
+    let hit = 0;
+    for (const i of this.interiorSample) if (d[i * 4 + 3] > 0) hit++;
+    return this.interiorSample.length ? hit / this.interiorSample.length : 0;
   }
 
   /** Anteil bemalter Fläche (grobe Stichprobe), um "Fertig" ohne Malen zu vermeiden. */
