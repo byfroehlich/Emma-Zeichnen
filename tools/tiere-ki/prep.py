@@ -64,7 +64,9 @@ for i, sl in enumerate(objs, 1):
     if i == main or i in face_ids: continue
     ys, xs = sl
     cx, cy = (xs.start + xs.stop) / 2, (ys.start + ys.stop) / 2
-    if fx0 < cx < fx1 and fy0 < cy < fy1 and areas[i - 1] < 6000: face_ids.append(i)
+    # Ringe um die Augen (Panda-Flecken, Koboldmaki) bleiben stehen
+    ring = any(xs.start < e['x'] * 2 < xs.stop and ys.start < e['y'] * 2 < ys.stop for e in eyes)
+    if fx0 < cx < fx1 and fy0 < cy < fy1 and areas[i - 1] < 6000 and not ring: face_ids.append(i)
 erase = np.isin(lab, face_ids)
 erase = ndi.binary_dilation(erase, iterations=4)
 a[erase] = 255

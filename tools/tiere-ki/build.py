@@ -12,6 +12,12 @@ ANIMALS = [
   ('baer', 'Der Bär', '#b07a52', {6: '#e6c39a', 4: '#e6c39a', 5: '#e6c39a', 13: '#9a6844'}),
   ('loewe', 'Der Löwe', '#ffc46b', {2: '#d9822b', 12: '#d9822b', 8: '#ffd89a', 21: '#d9822b', 22: '#d9822b', 25: '#d9822b', 5: '#f6b6c4', 11: '#f6b6c4'}),
   ('chinchilla', 'Das Chinchilla', '#b9bec7', {5: '#f6b6c4', 3: '#f6b6c4', 15: '#a3a9b3'}),
+  ('katze', 'Die Katze', '#ffb26b', {5: '#f6b6c4', 3: '#f6b6c4', 10: '#f2994a'}),
+  ('hase', 'Der Hase', '#ece6f2', {6: '#f6b6c4', 5: '#f6b6c4', 8: '#f6b6c4', 10: '#ffffff'}),
+  ('panda', 'Der Panda', '#ffffff', {7: '#3b3b3b', 8: '#3b3b3b', 2: '#3b3b3b', 4: '#3b3b3b', 5: '#3b3b3b', 6: '#3b3b3b', 15: '#3b3b3b', 16: '#3b3b3b', 17: '#3b3b3b', 21: '#3b3b3b'}),
+  ('giraffe', 'Die Giraffe', '#ffd166', {8: '#c77d3a', 9: '#c77d3a', 11: '#c77d3a', 12: '#c77d3a', 13: '#c77d3a', 14: '#c77d3a', 16: '#c77d3a', 17: '#c77d3a', 21: '#c77d3a', 22: '#c77d3a', 26: '#c77d3a', 33: '#c77d3a', 35: '#c77d3a', 37: '#c77d3a', 2: '#e0a95f', 3: '#e0a95f', 7: '#f6b6c4'}),
+  ('faultier', 'Das Faultier', '#b08968', {4: '#ead2ac', 5: '#7f5539', 6: '#7f5539'}),
+  ('koboldmaki', 'Der Koboldmaki', '#c9a27a', {7: '#8a6a4a', 9: '#8a6a4a', 3: '#f6b6c4'}),
 ]
 order = ['hund', 'katze', 'hase', 'panda', 'baer', 'loewe', 'tiger', 'chinchilla', 'giraffe', 'faultier', 'koboldmaki']
 PAD, SOLE = '#f6a5b3', '#fde3cf'
