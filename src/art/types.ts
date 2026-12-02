@@ -35,6 +35,8 @@ export interface Animal extends Motif {
   cheeks: [Point, Point];
   /** Nasenspitze (für Taschentuch/Schnupfen) */
   nose: Point;
+  /** Nase ist Teil der Zeichnung (dann malt das Gesicht keine eigene) */
+  noseDrawn?: boolean;
   /** Freie Stellen auf Körper, Kopf, Beinen – für Schmutz, Wunden (Pflaster). Mindestens 3. */
   spots: Spot[];
   /** Stelle für eine Beule: auf dem Kopfumriss oben, Kreis ragt halb über die Linie. */

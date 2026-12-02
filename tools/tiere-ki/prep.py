@@ -49,15 +49,25 @@ for i, sl in enumerate(objs, 1):
     bh, bw = ys.stop - ys.start, xs.stop - xs.start
     if abs(cx - ex) < 60 and ey - 40 < cy < ey + 80 and 800 < areas[i - 1] < 8000 and bh < 220 and bw < 260:
         if best is None or areas[i - 1] > areas[best - 1]: best = i
-nm = objs[best - 1]
-ys, xs = nm
-nm_box = dict(x0=xs.start / 2, x1=xs.stop / 2, y0=ys.start / 2, y1=ys.stop / 2)
-hgt = nm_box['y1'] - nm_box['y0']
-nose = dict(x=(nm_box['x0'] + nm_box['x1']) / 2, y=nm_box['y0'] + hgt * 0.28)
-mouth = dict(x=nose['x'], y=nm_box['y0'] + hgt * 0.78, w=min(34, max(22, (nm_box['x1'] - nm_box['x0']) * 0.42)))
+# Von Hand: wenn Nase/Mund an einer Linie hängen (Tiger), Mund-Rechteck löschen, Nase bleibt gezeichnet
+MANUAL = {'tiger': dict(erase=(885, 492, 1055, 575), nose=dict(x=482, y=235), mouth=dict(x=485, y=263, w=30), nose_drawn=True)}
+man = MANUAL.get(name)
+nose_drawn = False
+if man:
+    best = None
+    x0, y0, x1, y1 = man['erase']
+    nm_box = dict(x0=x0 / 2, x1=x1 / 2, y0=y0 / 2 - 30, y1=y1 / 2)
+    nose, mouth, nose_drawn = man['nose'], man['mouth'], man['nose_drawn']
+else:
+    nm = objs[best - 1]
+    ys, xs = nm
+    nm_box = dict(x0=xs.start / 2, x1=xs.stop / 2, y0=ys.start / 2, y1=ys.stop / 2)
+    hgt = nm_box['y1'] - nm_box['y0']
+    nose = dict(x=(nm_box['x0'] + nm_box['x1']) / 2, y=nm_box['y0'] + hgt * 0.28)
+    mouth = dict(x=nose['x'], y=nm_box['y0'] + hgt * 0.78, w=min(34, max(22, (nm_box['x1'] - nm_box['x0']) * 0.42)))
 
 # Augen, Nase und Mund ausradieren (mit Rand gegen Kantenreste): alle kleinen Teile in der Gesichtszone
-face_ids = list(eye_ids) + [best]
+face_ids = list(eye_ids) + ([best] if best else [])
 fx0 = min(e['x'] - e['rx'] for e in eyes) * 2 + 20; fx1 = max(e['x'] + e['rx'] for e in eyes) * 2 - 20
 fy0 = min(e['y'] for e in eyes) * 2; fy1 = (nm_box['y1'] + 25) * 2
 for i, sl in enumerate(objs, 1):
@@ -69,6 +79,8 @@ for i, sl in enumerate(objs, 1):
     if fx0 < cx < fx1 and fy0 < cy < fy1 and areas[i - 1] < 6000 and not ring: face_ids.append(i)
 erase = np.isin(lab, face_ids)
 erase = ndi.binary_dilation(erase, iterations=4)
+if man:
+    x0, y0, x1, y1 = man['erase']; erase[y0:y1, x0:x1] = True
 a[erase] = 255
 
 # Offene Strichenden verlängern, damit Ohren, Beine, Hals eigene Flächen werden
@@ -180,7 +192,7 @@ for i, sl in enumerate(objs, 1):
         break
 
 np.save(f'{out_dir}/{name}_reg.npy', reg.astype(np.int16)); np.save(f'{out_dir}/{name}_bg.npy', np.array([bg]))
-meta = dict(eyes=eyes, nose=nose, mouth=mouth, cheeks=cheeks, bump=bump, spots=spots, wraps=wraps, splinter=sp, regions=int(nreg), face_closed=bool(face_ok))
+meta = dict(eyes=eyes, nose=nose, nose_drawn=nose_drawn, mouth=mouth, cheeks=cheeks, bump=bump, spots=spots, wraps=wraps, splinter=sp, regions=int(nreg), face_closed=bool(face_ok))
 json.dump(meta, open(f'{out_dir}/{name}.json', 'w'), indent=1, default=float)
 
 # Debug-Bild

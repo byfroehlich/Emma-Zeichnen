@@ -103,7 +103,7 @@ export class Face {
 
     // Nase: runde, dunkle Dreiecksform mit Glanz
     const nw = Math.max(18, w * 0.7), nh = nw * 0.62;
-    this.el.append(
+    if (!a.noseDrawn) this.el.append(
       el(
         "g",
         { transform: `translate(${nose.x} ${nose.y}) rotate(${tilt})`, class: "nose" },

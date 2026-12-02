@@ -16,5 +16,5 @@ Album als Knopf im Tierarzt; Stimme sucht Claude aus; Bau in Paketen 1 → 2 →
 Stand: Paket 1 gebaut (Leiste+Karte, Schmutz/Wunde/Verband/Beule, Essen, Ausmalen+Haken, Abzeichen+Album).
 Paket 2 (Krankenwagen, Wartezimmer, Tür, Pinzette/Thermometer/Taschentuch, übrige Tiere) wartet auf Mathias' Vorschau-OK.
 Tiere (01.12.2026): eigene KI-Strichbilder statt Code-Zeichnungen, Aufbereitung in `tools/tiere-ki/` (README dort), Bilder in `public/tiere/`.
-Fertig: alle außer Tiger (Higgsfield-Job a44b465d-1875-4715-af88-d5c870c5dc58 hing am 02.12. in der Warteschlange).
+Fertig: alle 11 Tiere (Tiger mit Hand-Korrektur für Nase/Mund in prep.py, MANUAL).
 Bis Paket 2 da ist, ersetzt `injuriesOf()` fehlende Werkzeuge (Splitter→Wunde, Schnupfen→Schmutz, Fieber→Beule).

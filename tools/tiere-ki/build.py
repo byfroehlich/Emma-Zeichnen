@@ -11,6 +11,7 @@ ANIMALS = [
   ('hund', 'Der Hund', '#e8b07a', {3: '#b5764a', 4: '#d9965c'}),
   ('baer', 'Der Bär', '#b07a52', {6: '#e6c39a', 4: '#e6c39a', 5: '#e6c39a', 13: '#9a6844'}),
   ('loewe', 'Der Löwe', '#ffc46b', {2: '#d9822b', 12: '#d9822b', 8: '#ffd89a', 21: '#d9822b', 22: '#d9822b', 25: '#d9822b', 5: '#f6b6c4', 11: '#f6b6c4'}),
+  ('tiger', 'Der Tiger', '#ff9a3c', {21: '#fff8ee', 17: '#5a4040', 10: '#f6b6c4', 7: '#f6b6c4', 9: '#4a3a32', 11: '#ffe2c4', 12: '#ffe2c4'}),
   ('chinchilla', 'Das Chinchilla', '#b9bec7', {5: '#f6b6c4', 3: '#f6b6c4', 15: '#a3a9b3'}),
   ('katze', 'Die Katze', '#ffb26b', {5: '#f6b6c4', 3: '#f6b6c4', 10: '#f2994a'}),
   ('hase', 'Der Hase', '#ece6f2', {6: '#f6b6c4', 5: '#f6b6c4', 8: '#f6b6c4', 10: '#ffffff'}),
@@ -51,6 +52,7 @@ for n, name, fur, over in sorted(ANIMALS, key=lambda a: order.index(a[0])):
              mouth={k: round(v, 1) for k, v in m['mouth'].items()},
              cheeks=[{k: round(v, 1) for k, v in c.items()} for c in m['cheeks']],
              nose={k: round(v, 1) for k, v in m['nose'].items()},
+             **({'noseDrawn': True} if m.get('nose_drawn') else {}),
              spots=m['spots'], bump=m['bump'], wraps=m['wraps'], splinter=m['splinter'],
              colors=colors(n, fur, over))
     entries.append(e)
