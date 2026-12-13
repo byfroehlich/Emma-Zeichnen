@@ -8,13 +8,12 @@ Private PWA für ein Vorschulkind auf dem iPad mit Stift (Querformat). Vite + Ty
 - Bedienelemente mindestens 64 px, wenig Text, alles wird vorgelesen.
 - Nichts darf ins Netz gehen: kein Tracking, keine externen Ressourcen. Der Service Worker cached den kompletten Build.
 
-## Offener Auftrag (30.11.2026)
-Tierarzt nach Vorbild-Video umbauen: zuerst `docs/VORBILD_TIERARZT.md` lesen (Auswertung, Ablauf, Animationen, Töne, Fundort der Videos). **Noch nicht bauen** – erst Entwurf als PDF an Mathias, bauen nach Freigabe.
-Entwurf liegt in `docs/Entwurf_Tierarzt.pdf` (Quelle `docs/ENTWURF_TIERARZT.html`), am 30.11.2026 freigegeben:
+## Stand und nächste Schritte (13.12.2026)
+Projekt geht an Lisa (Emmas Mama) über – Überblick, Zugänge, offene Punkte und Stolperfallen in `ÜBERGABE.md`.
+Tierarzt nach freigegebenem Entwurf `docs/Entwurf_Tierarzt.pdf` (Hintergrund: `docs/VORBILD_TIERARZT.md`):
 Ausmalen = antippen füllt, Stift malt zusätzlich; Reihenfolge und Tiere wie im Entwurf, 3 Tiere frei;
-Album als Knopf im Tierarzt; Stimme sucht Claude aus; Bau in Paketen 1 → 2 → 3 mit Vorschau nach jedem.
-Stand: Paket 1 gebaut (Leiste+Karte, Schmutz/Wunde/Verband/Beule, Essen, Ausmalen+Haken, Abzeichen+Album).
-Paket 2 (Krankenwagen, Wartezimmer, Tür, Pinzette/Thermometer/Taschentuch, übrige Tiere) wartet auf Mathias' Vorschau-OK.
-Tiere (01.12.2026): eigene KI-Strichbilder statt Code-Zeichnungen, Aufbereitung in `tools/tiere-ki/` (README dort), Bilder in `public/tiere/`.
-Fertig: alle 11 Tiere (Tiger mit Hand-Korrektur für Nase/Mund in prep.py, MANUAL).
+Album als Knopf im Tierarzt; Bau in Paketen 1 → 2 → 3 mit Vorschau nach jedem.
+Paket 1 ist online (13.12.). Als Nächstes Paket 2 (Krankenwagen, Wartezimmer, Tür, Pinzette/Thermometer/Taschentuch),
+dann Paket 3 (KI-Stimme, offline als Audiodateien).
+Tiere: eigene KI-Strichbilder, Aufbereitung in `tools/tiere-ki/` (README dort), Bilder in `public/tiere/`; alle 11 fertig.
 Bis Paket 2 da ist, ersetzt `injuriesOf()` fehlende Werkzeuge (Splitter→Wunde, Schnupfen→Schmutz, Fieber→Beule).

@@ -1,5 +1,7 @@
 # Malen – Kinder-Mal-App (privat)
 
+Neu hier? Zuerst `ÜBERGABE.md` lesen.
+
 Eigene Mal-App für zu Hause: ohne Abo, ohne Käufe, ohne Werbung, läuft offline. Gebaut als Web-App (PWA) für das iPad mit Stift, im Querformat.
 
 ## Was drin ist
@@ -7,7 +9,7 @@ Eigene Mal-App für zu Hause: ohne Abo, ohne Käufe, ohne Werbung, läuft offlin
 - **Ausmalen:** 20 eigene Strichzeichnungen. Farbeimer füllt eine Fläche (Flood-Fill auf der Linienmaske, Linien bleiben immer oben), dazu Filzstift, Pinsel, Wachsmalstift, Sticker, Radiergummi, Rückgängig (8 Schritte).
 - **Freies Malen:** leeres Blatt, gleiche Werkzeuge.
 - **Nachmalen:** 9 Formen, Zahlen 0–9, Buchstaben A–Z. Grüner Startpunkt mit Pfeil, ein Punkt fährt den Weg vor, Toleranz einstellbar. Danach: Regenbogen-Glanz, Zahlen werden gezählt („Eins, zwei, drei“), Buchstaben mit Wort („A wie Apfel“).
-- **Tierarzt:** Hund, Katze, Hase, Bär. Wunden wegrubbeln → Pflaster draufziehen → ausmalen → füttern (Drag-and-drop zum Mund).
+- **Tierarzt:** 11 Tiere mit animiertem Gesicht. Werkzeuge aus der Leiste rechts aufs Tier ziehen (Waschlappen, Pflaster, Schere, Kühlpack), füttern, ausmalen, Abzeichen fürs Album „Meine Patienten“. Plan und nächste Schritte: `ÜBERGABE.md`.
 - **Belohnungen:** Jedes fertige Bild gibt einen Stern. Sterne schalten Farben, Muster (Streifen, Punkte, Glitzer, Herzen, Regenbogen) und Sticker frei. Fertige Bilder landen in „Meine Bilder“, alles Freigeschaltete in der „Schatzkiste“.
 - **Ton:** Spieluhr-Musik und Effekte werden im Browser erzeugt (keine Audiodateien, keine Lizenzfragen). Sprachführung und Lob über die deutsche Systemstimme des iPads (offline).
 - **Eltern (⚙️ oben rechts, Rechenaufgabe):** Name, Musik/Sprache/Lautstärke, Nachmal-Schwierigkeit, „Nur Stift malt“, Spielzeit-Limit pro Tag, alles freischalten, Sterne zurücksetzen.
