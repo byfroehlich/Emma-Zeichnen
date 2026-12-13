@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Entwurf Tierarzt</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#2d2a32; --muted:#6b6470; --accent:#ff7a59; --line:#e6dfd8; --soft:#fff6ec; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2mm; }
+  h2 { font-size: 14pt; margin: 7mm 0 2.5mm; padding-bottom: 1mm; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2mm; }
+  .sub { color: var(--muted); margin-bottom: 5mm; }
+  .box { background: var(--soft); border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; }
+  .box.warn { background: #fff0ee; }
+  ol, ul { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2mm; border-bottom: 1px solid var(--line); }
+  th { background: #f6f1ec; font-weight: 700; }
+  .sketch, .grid2, .box, tr { break-inside: avoid; }
+  .sketchblock { break-inside: avoid; }
+  .sketch { width: 100%; margin: 2mm 0 1mm; border: 1px solid var(--line); border-radius: 3mm; background: #fff; }
+  .cap { font-size: 9pt; color: var(--muted); margin-bottom: 4mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .tag { display: inline-block; font-size: 8.5pt; padding: 0.4mm 2mm; border-radius: 10mm; background: #e9f6ee; color: #1d7a45; font-weight: 700; }
+  .tag.new { background: #e8f0ff; color: #1e4fb8; }
+  .tag.chg { background: #fff1d6; color: #8a5a00; }
+  .q { font-weight: 700; }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Tierarzt neu – Entwurf</h1>
+<p class="sub">Für Emmas Mal-App · Stand 30.11.2026 · Grundlage: Video vom Tierarzt im Vorbild (1:25) und die Auswertung dazu</p>
+
+<div class="box">
+  <b>Kurz gesagt:</b> Der Tierarzt wird eine kleine Geschichte. Ein Krankenwagen bringt Tiere ins Wartezimmer. Emma holt eines ins Behandlungszimmer und versorgt es mit 2–3 Werkzeugen. Danach wird es gefüttert und ausgemalt, zum Schluss gibt es ein Abzeichen fürs Album. Jeder geschaffte Schritt füllt ein Herz.
+  Ablauf, Bedienung und Wirkung bauen wir nach. Die Bilder und Töne sind alle selbst gemacht, aus dem Vorbild wird nichts übernommen.
+</div>
+
+<h2>1. Ablauf eines Falls</h2>
+<table>
+  <tr><th style="width:22%">Schritt</th><th>Was Emma sieht und tut</th><th style="width:26%">Reaktion</th></tr>
+  <tr><td><b>Krankenwagen</b> (3 s)</td><td>Ein Krankenwagen fährt mit Blaulicht ins Bild und hält, die Tür geht auf.</td><td>Sirenenton, Räder drehen sich</td></tr>
+  <tr><td><b>Wartezimmer</b></td><td>Drei Tiere sitzen auf Stühlen. Ihre Verletzung sieht man: Verband, Beule, Schmutz, Schnupfennase. Emma tippt eines an.</td><td>Das Tier winkt und hüpft vom Stuhl</td></tr>
+  <tr><td><b>Tür</b> (1 s)</td><td>Eine Schiebetür geht zu und wieder auf, dahinter ist das Behandlungszimmer.</td><td>Zisch-Ton</td></tr>
+  <tr><td><b>Ankommen</b></td><td>Das Tier sitzt auf dem Kissen, ist nur als Linien gezeichnet und weint. Oben links sind 5 leere Herzen.</td><td>Tränen, Schluchzen, die Stimme sagt, was los ist</td></tr>
+  <tr><td><b>Behandeln</b><br>(2–3 Schritte)</td><td>Rechts ist eine Leiste mit runden Knöpfen, einer pro Schritt. Beim Tippen klappt eine weiße Karte mit dem Werkzeug auf. Emma zieht das Werkzeug aufs Tier und benutzt es: reiben, schneiden, auflegen oder ziehen.</td><td>Während der Behandlung kneift das Tier die Augen zu. Danach Funken, es lacht, ein Herz füllt sich und der Knopf bekommt einen grünen Haken.</td></tr>
+  <tr><td><b>Zwischendurch</b></td><td>Ist noch ein Schritt offen, wird das Tier wieder traurig. Der nächste Knopf wackelt.</td><td>Hinweis ohne Text</td></tr>
+  <tr><td><b>Füttern</b></td><td>Knopf „Essen“, die Karte zeigt das Lieblingsessen. Emma zieht es zum Mund.</td><td>Der Mund geht auf, das Tier kaut genüsslich mit geschlossenen Augen, Knusper-Ton, ein Herz füllt sich.</td></tr>
+  <tr><td><b>Ausmalen</b></td><td>Die Leiste wird zur Farbpalette (2 Spalten, dazu Regenbogen und Muster). <b>Antippen füllt eine Fläche.</b> Oben ist ein grauer Haken, der grün wird, wenn das meiste bemalt ist.</td><td>Jede Fläche „gluckert“ voll, das Tier freut sich</td></tr>
+  <tr><td><b>Fertig</b></td><td>Emma tippt den grünen Haken.</td><td>Funkeln übers Fell, das Tier zwinkert und tanzt, das letzte Herz füllt sich.</td></tr>
+  <tr><td><b>Belohnung</b></td><td>Der Bildschirm wird dunkler. Ein Abzeichen mit dem Gesicht des Tieres erscheint im Strahlenkranz mit Konfetti und fliegt ins Album. Unten gibt es einen Knopf zum Überspringen.</td><td>Fanfare und Jubel. Dazu gibt es einen Stern für die bisherigen Belohnungen (Farben, Muster, Sticker).</td></tr>
+  <tr><td><b>Weiter</b></td><td>Der Krankenwagen bringt den nächsten Patienten, zurück ins Wartezimmer.</td><td>Ein neu freigeschaltetes Tier sitzt im Wartezimmer und winkt.</td></tr>
+</table>
+<p class="small">Dauer eines Falls etwa 1–2 Minuten, wie im Vorbild. Die Bedienung geht mit Finger <i>und</i> Stift.</p>
+
+<h2>2. Tiere, Verletzungen, Werkzeuge</h2>
+<h3>Verletzungen und Werkzeuge (je Fall 2–3 davon, Füttern kommt immer dazu)</h3>
+<table>
+  <tr><th style="width:22%">Verletzung</th><th style="width:20%">Werkzeug</th><th>Was passiert</th></tr>
+  <tr><td>Schmutz und Schramme</td><td>Waschlappen</td><td>Reiben, Schaumblasen, der Schmutz verschwindet stückweise</td></tr>
+  <tr><td>Wunde</td><td>Pflaster</td><td>Aufs Ziel ziehen, das Pflaster klebt schräg und bleibt bis zum Schluss</td></tr>
+  <tr><td>Eingewickelt oder verheddert</td><td>Schere</td><td>Am Verband entlang schneiden, Stücke fallen herunter, „Schnipp“</td></tr>
+  <tr><td>Beule</td><td>Kühlpack</td><td>Auflegen und kurz halten, die Beule schrumpft, Dampfwölkchen</td></tr>
+  <tr><td>Splitter in der Pfote</td><td>Pinzette</td><td>Greifen und herausziehen, „Plopp“, das Tier lacht erleichtert</td></tr>
+  <tr><td>Fieber</td><td>Thermometer, danach Medizin-Löffel</td><td>Thermometer in den Mund, die Anzeige wird erst rot, nach dem Löffel grün</td></tr>
+  <tr><td>Schnupfen</td><td>Taschentuch</td><td>An die Nase halten, das Tier niest und die Nase ist frei</td></tr>
+  <tr><td>Hunger</td><td>Lieblingsessen</td><td>Zum Mund ziehen, Kauen, Knusper-Ton</td></tr>
+</table>
+
+<h3>Die 11 Tiere (Reihenfolge = Freischaltung; zu Beginn sind 3 frei, jedes geheilte Tier bringt ein neues ins Wartezimmer)</h3>
+<table>
+  <tr><th>Tier</th><th>Fall</th><th>Lieblingsessen</th><th>Tier</th><th>Fall</th><th>Lieblingsessen</th></tr>
+  <tr><td>Hund</td><td>Schmutz, Pflaster</td><td>Knochen</td><td>Tiger</td><td>Splitter, Pflaster</td><td>Fleisch</td></tr>
+  <tr><td>Katze</td><td>Verheddert in Wolle (Schere)</td><td>Fisch</td><td>Chinchilla</td><td>Schmutz, Schnupfen</td><td>Möhre</td></tr>
+  <tr><td>Hase</td><td>Beule, Pflaster</td><td>Möhre</td><td>Giraffe</td><td>Langer Hals-Verband (Schere), Beule</td><td>Blätter</td></tr>
+  <tr><td>Panda</td><td>Schnupfen, Fieber</td><td>Bambus</td><td>Faultier</td><td>Verheddert in Lianen (Schere), Splitter</td><td>Blüten</td></tr>
+  <tr><td>Bär</td><td>Splitter, Schmutz</td><td>Honig</td><td>Koboldmaki</td><td>Fieber, Pflaster</td><td>Erdbeere</td></tr>
+  <tr><td>Löwe</td><td>Mähne verfilzt (Schere), Schmutz</td><td>Fleisch</td><td colspan="3" class="small">Später erweiterbar: Reh, Eichhörnchen, Pinguin … Jedes Tier ist eine Datei (Zeichnung, Gesichtspunkte, Fall).</td></tr>
+</table>
+<p class="small">Die Tiere werden neu gezeichnet: kräftige Umrisse, großer Kopf, Pfoten mit Ballen, ein Kissen zum Sitzen. In der Grafik sind die Flächen groß, damit das Antippen zum Ausmalen leicht geht. Die Augen bleiben auch nach dem Ausmalen weiß und glänzend.</p>
+
+<h2>3. Bildschirmaufbau (Skizzen)</h2>
+
+<svg class="sketch" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="8">
+  <rect x="2" y="2" width="396" height="296" rx="14" fill="#dff1ff" stroke="#999"/>
+  <rect x="2" y="190" width="396" height="108" rx="0" fill="#8b7cf6" opacity=".55"/>
+  <rect x="40" y="28" width="46" height="40" rx="6" fill="#bfe6ff" stroke="#fff" stroke-width="3"/>
+  <circle cx="22" cy="20" r="11" fill="#5b7cfa"/><text x="18" y="23" fill="#fff">⌂</text>
+  <rect x="38" y="11" width="80" height="18" rx="9" fill="#fff" stroke="#ccc"/>
+  <g fill="#e53935"><circle cx="50" cy="20" r="5"/><circle cx="64" cy="20" r="5"/></g>
+  <g fill="#ddd"><circle cx="78" cy="20" r="5"/><circle cx="92" cy="20" r="5"/><circle cx="106" cy="20" r="5"/></g>
+  <text x="122" y="23" fill="#333">5 Herzen (2 voll)</text>
+  <ellipse cx="185" cy="262" rx="95" ry="16" fill="#ffc94a"/>
+  <circle cx="185" cy="135" r="62" fill="#fff" stroke="#222" stroke-width="3"/>
+  <ellipse cx="185" cy="225" rx="70" ry="40" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="163" cy="128" r="13" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="163" cy="131" r="8" fill="#222"/>
+  <circle cx="207" cy="128" r="13" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="207" cy="131" r="8" fill="#222"/>
+  <path d="M152 112 L172 104 M218 112 L198 104" stroke="#222" stroke-width="3"/>
+  <path d="M158 146 q3 10 0 16 M212 146 q3 10 0 16" stroke="#3a8fd0" stroke-width="4" fill="none"/>
+  <path d="M175 165 q10 -8 20 0" stroke="#222" stroke-width="3" fill="none"/>
+  <path d="M150 200 l30 18 M200 196 l-20 24" stroke="#8d6e63" stroke-width="7"/>
+  <text x="120" y="292" fill="#333">Tier weint, Verband um den Bauch</text>
+  <rect x="352" y="40" width="40" height="190" rx="20" fill="#fff" stroke="#ccc"/>
+  <circle cx="372" cy="66" r="15" fill="#e8f6ff" stroke="#9cc"/><text x="364" y="69" font-size="7">Schere</text>
+  <circle cx="383" cy="77" r="6" fill="#2ecc71"/><text x="380" y="80" fill="#fff" font-size="7">✓</text>
+  <circle cx="372" cy="110" r="15" fill="#fff3d6" stroke="#fb8c00" stroke-width="2"/><text x="362" y="113" font-size="6">Pflaster</text>
+  <circle cx="372" cy="154" r="15" fill="#f4f4f4" stroke="#ccc"/><text x="365" y="157" font-size="7">Essen</text>
+  <circle cx="372" cy="198" r="15" fill="#f4f4f4" stroke="#ccc"/><text x="365" y="201" font-size="7">Malen</text>
+  <rect x="282" y="88" width="62" height="52" rx="8" fill="#fff" stroke="#bbb"/>
+  <rect x="300" y="100" width="26" height="26" rx="4" fill="#fde2c9"/><text x="296" y="134" font-size="7">Pflaster</text>
+  <path d="M282 114 l-10 0" stroke="#bbb"/>
+  <text x="254" y="160" fill="#333">aufgeklappte Karte</text>
+  <path d="M298 112 C 260 110 240 140 215 190" stroke="#ff7a59" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff7a59"/></marker></defs>
+  <text x="222" y="186" fill="#ff7a59">aufs Tier ziehen</text>
+</svg>
+<p class="cap">A · Behandeln: links oben Haus und Herzen, in der Mitte das Tier auf dem Kissen, rechts die Werkzeugleiste. Wer einen Knopf antippt, klappt die Karte auf; aus ihr wird das Werkzeug aufs Tier gezogen. Erledigte Knöpfe bekommen einen grünen Haken.</p>
+
+<div class="grid2">
+<div>
+<svg class="sketch" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9">
+  <rect x="2" y="2" width="396" height="296" rx="14" fill="#dff1ff" stroke="#999"/>
+  <rect x="2" y="190" width="396" height="108" fill="#8b7cf6" opacity=".55"/>
+  <ellipse cx="185" cy="262" rx="95" ry="16" fill="#ffc94a"/>
+  <circle cx="185" cy="135" r="62" fill="#ff9a3c" stroke="#222" stroke-width="3"/>
+  <ellipse cx="185" cy="225" rx="70" ry="40" fill="#fff" stroke="#222" stroke-width="3"/>
+  <circle cx="163" cy="128" r="13" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="163" cy="128" r="8" fill="#222"/>
+  <circle cx="207" cy="128" r="13" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="207" cy="128" r="8" fill="#222"/>
+  <path d="M172 160 q13 12 26 0" stroke="#222" stroke-width="3" fill="#ff8fa3"/>
+  <circle cx="320" cy="24" r="12" fill="#2ecc71"/><text x="314" y="28" fill="#fff" font-size="12">✓</text>
+  <text x="250" y="28">Haken: grau → grün</text>
+  <g>
+    <circle cx="358" cy="56" r="11" fill="#e53935"/><circle cx="382" cy="56" r="11" fill="#fb8c00"/>
+    <circle cx="358" cy="82" r="11" fill="#fdd835"/><circle cx="382" cy="82" r="11" fill="#43a047"/>
+    <circle cx="358" cy="108" r="11" fill="#29b6f6"/><circle cx="382" cy="108" r="11" fill="#8e44ad"/>
+    <circle cx="358" cy="134" r="11" fill="#f48fb1"/><circle cx="382" cy="134" r="11" fill="#8d6e63"/>
+    <circle cx="358" cy="160" r="11" fill="#fff" stroke="#ccc"/><circle cx="382" cy="160" r="11" fill="#2b2b2b"/>
+    <circle cx="358" cy="190" r="11" fill="url(#rb)"/><circle cx="382" cy="190" r="11" fill="#fff" stroke="#f48fb1" stroke-dasharray="2 2"/>
+  </g>
+  <defs><linearGradient id="rb"><stop offset="0" stop-color="#e53935"/><stop offset=".33" stop-color="#fdd835"/><stop offset=".66" stop-color="#43a047"/><stop offset="1" stop-color="#1e63d6"/></linearGradient></defs>
+  <text x="290" y="222">Regenbogen · Muster</text>
+  <text x="70" y="292">Antippen füllt eine ganze Fläche</text>
+</svg>
+<p class="cap">B · Ausmalen: Die Leiste wird zur Palette. Der Haken wird grün, wenn genug bemalt ist.</p>
+</div>
+<div>
+<svg class="sketch" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9">
+  <rect x="2" y="2" width="396" height="296" rx="14" fill="#fff4e0" stroke="#999"/>
+  <rect x="2" y="200" width="396" height="98" fill="#c9e7c4"/>
+  <rect x="270" y="30" width="110" height="170" rx="6" fill="#bfe6ff" stroke="#9cc"/><text x="290" y="120">Tür zum</text><text x="282" y="132">Behandlungszi.</text>
+  <g fill="#ff9a8a" stroke="#555"><rect x="30" y="150" width="60" height="60" rx="6"/><rect x="110" y="150" width="60" height="60" rx="6"/><rect x="190" y="150" width="60" height="60" rx="6"/></g>
+  <circle cx="60" cy="120" r="30" fill="#fff" stroke="#222" stroke-width="2"/><path d="M40 104 h40" stroke="#8d6e63" stroke-width="6"/>
+  <circle cx="140" cy="120" r="30" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="150" cy="96" r="9" fill="#ffd1c4" stroke="#222"/>
+  <circle cx="220" cy="120" r="30" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="220" cy="128" r="5" fill="#9fd6ff"/>
+  <text x="36" y="232">Verband</text><text x="122" y="232">Beule</text><text x="194" y="232">Schnupfen</text>
+  <text x="30" y="262">Antippen = dieses Tier wird behandelt</text>
+  <text x="30" y="40" font-size="10">Vorher fährt der Krankenwagen ins Bild.</text>
+</svg>
+<p class="cap">C · Wartezimmer: Drei Patienten, ihre Verletzung sieht man schon von Weitem.</p>
+</div>
+</div>
+
+<svg class="sketch" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9">
+  <rect x="2" y="2" width="396" height="146" rx="14" fill="#2b2650" stroke="#999"/>
+  <g stroke="#ffd54f" stroke-width="3" opacity=".7"><path d="M200 75 L200 15 M200 75 L250 30 M200 75 L262 75 M200 75 L250 120 M200 75 L150 120 M200 75 L138 75 M200 75 L150 30"/></g>
+  <circle cx="200" cy="75" r="34" fill="#ffd54f" stroke="#fff" stroke-width="4"/>
+  <circle cx="200" cy="72" r="22" fill="#ff9a3c"/><circle cx="193" cy="70" r="4" fill="#222"/><circle cx="207" cy="70" r="4" fill="#222"/>
+  <path d="M182 108 l-10 26 l14 -8 l8 12 z M218 108 l10 26 l-14 -8 l-8 12 z" fill="#5b7cfa"/>
+  <rect x="345" y="12" width="40" height="30" rx="6" fill="#fff"/><text x="349" y="31" font-size="8">Album</text>
+  <path d="M236 52 C 290 20 320 22 342 26" stroke="#fff" stroke-dasharray="4 3" fill="none"/>
+  <rect x="14" y="120" width="72" height="20" rx="10" fill="#fff"/><text x="20" y="134" font-size="8">Überspringen</text>
+  <g fill="#e53935"><rect x="90" y="30" width="6" height="3"/><rect x="300" y="100" width="6" height="3"/></g><g fill="#43a047"><rect x="120" y="100" width="6" height="3"/><rect x="280" y="40" width="6" height="3"/></g>
+</svg>
+<p class="cap">D · Belohnung: ein Abzeichen mit dem Tiergesicht im Strahlenkranz, Konfetti, dann fliegt es ins Album „Meine Patienten“.</p>
+
+<h2>4. Animationen – was gebaut wird und wie</h2>
+<table>
+  <tr><th style="width:30%">Animation</th><th>Umsetzung</th></tr>
+  <tr><td><b>Gesicht mit 8 Stimmungen</b></td><td>Traurig mit großen Tränen, Augen zukneifen, lachen, strahlen (große glänzende Augen), zwinkern, hungrig/skeptisch, genießerisch kauen, schlafen. Die Augen schauen dem Werkzeug nach und blinzeln von selbst. Gebaut als eigene SVG-Teile über der Zeichnung. Das Grundgerüst ist schon da und wird erweitert.</td></tr>
+  <tr><td><b>Körper</b></td><td>Atmen und Wippen im Ruhezustand, wackeln bei der Behandlung, hüpfen bei Erfolg, tanzen am Ende. Das läuft über CSS-Animation und ist schon da.</td></tr>
+  <tr><td><b>Funken</b></td><td>Gelbe und weiße Sternchen bei jedem Erfolg, Funkeln übers ausgemalte Fell. Erzeugt als eigene Teilchen.</td></tr>
+  <tr><td><b>Werkzeugkarte</b></td><td>Die weiße Karte schiebt sich mit Schwung aus der Leiste, der nächste Knopf wackelt als Hinweis.</td></tr>
+  <tr><td><b>Verletzungen</b></td><td>Der Verband besteht aus Stücken, die beim Schneiden einzeln mit Drehung herunterfallen. Die Beule schrumpft, der Schmutz wird weggerieben, der Splitter ploppt heraus, die Schnupfennase tropft und wird beim Niesen frei. Dazu wechselt das Thermometer die Farbe.</td></tr>
+  <tr><td><b>Herzen</b></td><td>Füllen sich nacheinander mit einem kleinen Sprung.</td></tr>
+  <tr><td><b>Belohnung</b></td><td>Dunkler Hintergrund, drehender Strahlenkranz, Abzeichen ploppt auf, Konfetti, Flug ins Album.</td></tr>
+  <tr><td><b>Zwischenszenen</b></td><td>Krankenwagen (eigene Zeichnung, Räder drehen, Blaulicht blinkt), Wartezimmer, Schiebetür. Jede Szene dauert nur 1–3 Sekunden.</td></tr>
+</table>
+
+<h2>5. Töne – alles selbst erzeugt (Web Audio)</h2>
+<table>
+  <tr><th style="width:30%">Moment</th><th>Ton</th></tr>
+  <tr><td>Hintergrund</td><td>Leise, fröhliche Praxis-Melodie (eigene Spieluhr, etwas heller als jetzt), abschaltbar</td></tr>
+  <tr><td>Tippen, Karte auf</td><td>Kurzes Plopp, Wusch</td></tr>
+  <tr><td>Werkzeuge</td><td>Reiben (Rauschen), Schnipp (Schere), Plopp (Splitter), Kühl-Zischen, Niesen-Laut aus Tönen</td></tr>
+  <tr><td>Essen</td><td>Knusper- und Mampf-Geräusch</td></tr>
+  <tr><td>Erfolg, Herz</td><td>Glöckchen-Funkeln, aufsteigender Ton</td></tr>
+  <tr><td>Belohnung</td><td>Kurze Fanfare und Jubelmelodie</td></tr>
+  <tr><td>Krankenwagen</td><td>Freundliches „Tatü-tata“ aus zwei Tonbögen</td></tr>
+  <tr><td>Stimme</td><td>Kurze Ansagen und Lob, z. B. „Oh je, die Katze hat sich in der Wolle verheddert. Nimm die Schere!“ Dafür nehme ich die natürliche KI-Stimme, die du aus den Proben auswählst. Sie wird einmal erzeugt und liegt dann offline in der App.</td></tr>
+</table>
+
+<h2>6. Was bleibt, was sich ändert</h2>
+<table>
+  <tr><th style="width:18%"></th><th>Teil</th></tr>
+  <tr><td><span class="tag">bleibt</span></td><td>Mal-Werkzeug (Flächen füllen, Muster, Regenbogen), Ziehen mit Finger und Stift, Gesicht und Körper-Animation (wird erweitert), Behandlungszimmer und Kissen, Herzen, Sterne und Freischaltungen, Galerie, offline</td></tr>
+  <tr><td><span class="tag chg">ändert sich</span></td><td>Tierauswahl wird zum Wartezimmer. Die Ablage wird zur Werkzeugleiste mit Karte. Die feste Reihenfolge Waschen → Pflaster → Malen → Füttern wird zum Fall je Tier mit Füttern vor dem Ausmalen. Die Phasen-Symbole oben fallen weg, es zählen nur die Herzen. Abschluss über einen Haken statt automatisch.</td></tr>
+  <tr><td><span class="tag new">neu</span></td><td>Krankenwagen, Wartezimmer und Schiebetür, 7 neue Werkzeuge mit eigenen Verletzungen, Abzeichen und Album „Meine Patienten“ (eigene Kachel auf der Startseite), 11 neu gezeichnete Tiere, die KI-Stimme</td></tr>
+</table>
+
+<h2>7. Aufwand</h2>
+<table>
+  <tr><th style="width:34%">Paket</th><th style="width:20%">Bauzeit (KI)</th><th>Inhalt</th></tr>
+  <tr><td><b>1 · Behandlungszimmer neu</b></td><td>ca. 3–4 Std.</td><td>Werkzeugleiste mit Karte, Herzen und Haken. Ausmalen per Antippen mit Palette. Abzeichen mit Album. Gesicht mit 8 Stimmungen. 5 Werkzeuge: Waschlappen, Pflaster, Schere, Kühlpack, Essen. Dazu 4 Tiere.</td></tr>
+  <tr><td><b>2 · Geschichte und alle Tiere</b></td><td>ca. 3–4 Std.</td><td>Krankenwagen, Wartezimmer, Tür, die übrigen 7 Tiere und 3 Werkzeuge (Pinzette, Thermometer mit Löffel, Taschentuch), Freischalten im Wartezimmer</td></tr>
+  <tr><td><b>3 · Stimme</b></td><td>ca. 1–2 Std.</td><td>Alle Sätze sammeln und mit der KI-Stimme erzeugen (ca. 300 Sätze, ca. 90–100 Higgsfield-Credits), einbauen, prüfen</td></tr>
+</table>
+<p>Die Bauzeit ist geschätzt und nicht garantiert. Am meisten Unsicherheit steckt in den Tierzeichnungen: Bis sie wirklich niedlich sind, brauche ich meist 2–3 Runden.</p>
+<p><b>Dein Aufwand:</b> Nach jedem Paket schaust du dir eine Vorschau auf dem iPad an, am besten mit Emma, je etwa 15–30 Minuten. Bei der Stimme wählst du einmal aus.</p>
+
+<div class="box">
+  <b>Zur Freigabe – bitte kurz beantworten:</b>
+  <ol>
+    <li class="q">Ausmalen: Nur Antippen zum Füllen wie im Vorbild, oder soll der Stift zusätzlich malen können? <span style="font-weight:400">Vorschlag: Antippen füllt, der Stift malt zusätzlich, weil Emma gern mit dem Stift malt.</span></li>
+    <li class="q">Reihenfolge: Behandeln → Füttern → Ausmalen → Abzeichen, wie im Vorbild. Passt das?</li>
+    <li class="q">Tiere und Fälle wie in Abschnitt 2, und zum Start 3 Tiere frei. Passt das?</li>
+    <li class="q">Album „Meine Patienten“ als eigene Kachel auf der Startseite, oder in der Schatzkiste?</li>
+    <li class="q">Welche Stimme (Probe 1, 2 oder 3), oder soll ich neue Proben machen?</li>
+    <li class="q">Soll ich in der Reihenfolge Paket 1 → 2 → 3 bauen, mit Vorschau nach jedem Paket?</li>
+  </ol>
+</div>
+
+</body>
+</html>

@@ -11,7 +11,14 @@ export interface CelebrateAction {
   run: () => void;
 }
 
-export async function celebrate(key: string, title: string, image: Blob | null, actions: CelebrateAction[]): Promise<void> {
+export interface CelebrateExtra {
+  /** Zusätzlicher Inhalt, z. B. ein neu freigeschaltetes Tier */
+  el: HTMLElement;
+  /** Wird nach dem Lob angesagt */
+  speech: string;
+}
+
+export async function celebrate(key: string, title: string, image: Blob | null, actions: CelebrateAction[], extra?: CelebrateExtra): Promise<void> {
   if (image) await addGalleryItem(title, image).catch((e) => console.warn(e));
   const fresh = await awardStar(key);
   sfx("success");
@@ -26,6 +33,7 @@ export async function celebrate(key: string, title: string, image: Blob | null, 
     h("div", { class: "big-star" }, "⭐"),
     preview,
     h("div", { class: "celebrate-count" }, `${progress.stars}`, h("span", {}, " ⭐")),
+    extra?.el,
     newItems.length ? h("div", { class: "unlocked" }, h("div", { class: "unlocked-title" }, "Neu für dich! 🎁"), h("div", { class: "unlocked-items" }, ...newItems)) : null,
     !newItems.length && next ? h("div", { class: "next-hint" }, `Noch ${next.stars - progress.stars} ⭐ bis zur nächsten Überraschung 🎁`) : null,
     h(
@@ -41,11 +49,17 @@ export async function celebrate(key: string, title: string, image: Blob | null, 
     ),
   );
 
+  if (extra) {
+    setTimeout(() => {
+      sfx("unlock");
+      say(extra.speech, { interrupt: false });
+    }, 1400);
+  }
   if (newItems.length) {
     setTimeout(() => {
       sfx("unlock");
       say(fresh.stickers.length ? "Du hast einen neuen Sticker bekommen!" : fresh.patterns.length ? "Ein neues Muster ist frei!" : "Du hast eine neue Farbe bekommen!", { interrupt: false });
-    }, 1400);
+    }, extra ? 3800 : 1400);
   }
 }
 

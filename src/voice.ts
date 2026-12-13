@@ -9,8 +9,11 @@ function pickVoice(): void {
   // Lokale Stimmen bevorzugen, die funktionieren ohne Netz.
   const local = all.filter((v) => v.localService);
   const pool = local.length ? local : all;
+  // Bessere Qualität zuerst (auf dem iPad unter Bedienungshilfen → Gesprochene Inhalte → Stimmen ladbar)
+  const quality = (v: SpeechSynthesisVoice) => (/premium/i.test(v.name) ? 2 : /enhanced|erweitert|verbessert/i.test(v.name) ? 1 : 0);
   const preferred = ["Anna", "Petra", "Helena", "Marlene", "Vicki"];
-  voice = pool.find((v) => preferred.some((p) => v.name.includes(p))) ?? pool[0] ?? null;
+  const rank = (v: SpeechSynthesisVoice) => quality(v) * 10 + (preferred.some((p) => v.name.includes(p)) ? 1 : 0);
+  voice = [...pool].sort((a, b) => rank(b) - rank(a))[0] ?? null;
 }
 
 if ("speechSynthesis" in window) {
@@ -57,4 +60,9 @@ export function praise(): void {
 
 export function smallPraise(): void {
   say(pick(["Gut!", "Prima!", "Ja!", "Weiter so!", "Super!"]));
+}
+
+/** "Der Hund" → "der Hund", für die Mitte eines Satzes. */
+export function low(name: string): string {
+  return name.replace(/^(Der|Die|Das) /, (m) => m.toLowerCase());
 }

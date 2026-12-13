@@ -125,3 +125,25 @@ export async function listGallery(): Promise<GalleryItem[]> {
 export function deleteGalleryItem(id: string): Promise<void> {
   return tx("gallery", "readwrite", (st) => st.delete(id)).then(() => {});
 }
+
+// ---------- Abzeichen der geheilten Tiere ----------
+
+export interface Badge {
+  count: number;
+  img: Blob;
+  last: number;
+}
+
+export async function loadBadges(): Promise<Record<string, Badge>> {
+  try {
+    return (await tx<Record<string, Badge> | undefined>("kv", "readonly", (st) => st.get("badges"))) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export async function saveBadge(id: string, img: Blob): Promise<void> {
+  const all = await loadBadges();
+  all[id] = { count: (all[id]?.count ?? 0) + 1, img, last: Date.now() };
+  await tx("kv", "readwrite", (st) => st.put(all, "badges")).catch((e) => console.warn(e));
+}
